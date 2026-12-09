@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bing’s Cake Concierge</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="demo">
+STANDALONE INTERACTIVE PROTOTYPE
+<span>Demo only · No orders or messages are sent to Bing’s</span>
+</div>
+<header>
+<a
+class="brand"
+href="#customer"
+onclick="app.switchRole(false); return false"
+aria-label="Bing’s cake ordering home"
+>
+<img
+class="brand-logo"
+src="Bings%20Bakery%20Logo-transparent.png"
+alt="Bing's Bake &amp; Brew"
+width="1235"
+height="1274"
+>
+</a>
+<div class="header-title">
+CUSTOM CAKE ORDERS
+<span>A little celebration. Made just for you.</span>
+</div>
+<nav aria-label="Main navigation">
+<button onclick="app.go('home')">Order a cake</button>
+<button onclick="app.go('orders')">My requests</button>
+<button onclick="app.switchRole(false)">Customer view</button>
+<button onclick="app.switchRole(true)">Owner demo</button>
+</nav>
+<button
+class="textsize"
+onclick="document.body.classList.toggle('large')"
+aria-label="Toggle larger text">
+Aa
+<span>Larger text</span>
+</button>
+</header>
+<div class="owner-nav" id="ownerNav" hidden>
+<button onclick="app.go('staff')">Bakery desk</button>
+<button onclick="app.go('prep')">Production queue</button>
+<button onclick="app.go('plan')">Pilot plan</button>
+</div>
+<main id="app"></main>
+<footer>
+<span>Bing’s Bakery · Newark, Delaware</span>
+<span>Made with care. Ordered with confidence.</span>
+<span>
+Demo only · No login · Use fictional details.
+Records stay in this browser.
+</span>
+</footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<dialog id="help">
+<form method="dialog">
+<button class="close" aria-label="Close help">✕</button>
+</form>
+<span class="eyebrow">A LITTLE HELP, WHEN YOU NEED IT</span>
+<h2>Let’s finish it together.</h2>
+<p>
+Your selections will stay here. In a full system, a team
+member could open this request and help you finish by phone.
+</p>
+<label>
+Your name <span class="required-mark" aria-label="required">*</span>
+<input id="helpname" placeholder="Use a demo name">
+</label>
+<label>
+Callback number <span class="required-mark" aria-label="required">*</span>
+<input
+id="helpnumber"
+type="tel"
+placeholder="Demo phone number"
+>
+</label>
+<button class="primary" onclick="app.callback()">
+Save demo callback request
+</button>
+<p class="muted">
+No call will be placed. This saves a local demonstration record.
+</p>
+</dialog>
+<dialog id="voiceDialog">
+<form method="dialog">
+<button
+class="close"
+aria-label="Close voice input"
+onclick="app.voice.stopVoice()"
+>
+✕
+</button>
+</form>
+<span class="eyebrow">SAY IT IN YOUR OWN WORDS</span>
+<h2>Speak your cake details</h2>
+<p>
+Tell us the colors, decorations, and where you would like them.
+Your words will appear in the selected text box.
+</p>
+<p class="muted">
+Your browser may send audio to its speech service for
+transcription. This prototype saves the resulting text,
+not an audio recording. Review your words before submitting.
+</p>
+<p id="voiceStatus" role="status" aria-live="polite">
+Select Start speaking, then allow microphone access if asked.
+</p>
+<div class="actions">
+<button
+id="voiceStart"
+class="primary"
+onclick="app.voice.startVoice()"
+>
+Start speaking
+</button>
+<button id="voiceStop" onclick="app.voice.stopVoice()" disabled>
+Stop listening
+</button>
+<button onclick="app.voice.stopVoice(); document.getElementById('voiceDialog').close()">
+Done
+</button>
+</div>
+</dialog>
+<script defer src="js/utils.js"></script>
+<script defer src="js/models/CakeDraft.js"></script>
+<script defer src="js/services/OrderRepository.js"></script>
+<script defer src="js/services/VoiceInput.js"></script>
+<script defer src="js/views/BakeryViews.js"></script>
+<script defer src="js/BakeryApp.js"></script>
+<script defer src="js/main.js"></script>
+</body>
+</html>
